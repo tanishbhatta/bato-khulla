@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bato Khulla?</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map" role="region" aria-label="Nepal highway map"></div>
+
+  <main class="panel">
+    <header class="panel-header">
+      <h1 class="panel-title">Bato Khulla?</h1>
+      <p class="panel-subtitle" lang="ne">बाटो खुला?</p>
+    </header>
+
+    <p class="label" id="dest-label">Going from Kathmandu to</p>
+    <div class="dest-grid" role="group" aria-labelledby="dest-label">
+      <button type="button" class="btn dest-btn" data-to="pokhara" aria-pressed="false">Pokhara</button>
+      <button type="button" class="btn dest-btn" data-to="chitwan" aria-pressed="false">Chitwan</button>
+      <button type="button" class="btn dest-btn" data-to="kodari" aria-pressed="false">Kodari</button>
+      <button type="button" class="btn dest-btn" data-to="dhulikhel" aria-pressed="false">Dhulikhel</button>
+    </div>
+
+    <section id="answer" class="answer" aria-live="polite" hidden>
+      <div id="answer-status" class="answer-status">
+        <span id="answer-dot" class="status-dot" aria-hidden="true"></span>
+        <span id="answer-word" class="status-word"></span>
+      </div>
+      <p id="answer-message" class="answer-message"></p>
+      <p id="answer-meta" class="answer-meta"></p>
+      <p id="answer-stale" class="answer-stale" hidden></p>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="traveller.js"></script>
+</body>
+</html>
