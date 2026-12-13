@@ -180,6 +180,38 @@ async function callClaude(text) {
   }
 }
 
+async function callGemini(text) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return null;
+
+  try {
+    const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', {
+      method: 'POST',
+      headers: { 'x-goog-api-key': apiKey, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: 'user', parts: [{ text }] }],
+        generationConfig: { responseMimeType: 'application/json' },
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+
+    if (!response.ok) {
+      console.log('gemini said no:', response.status);
+      return null;
+    }
+
+    const payload = await response.json();
+    const raw = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (typeof raw !== 'string') return null;
+
+    const cleaned = raw.trim().replace(/^```(?:json)?\s*|\s*```$/g, '');
+    return validateAiResult(JSON.parse(cleaned));
+  } catch {
+    return null;
+  }
+}
+
 async function handleExtract(req, res) {
   const body = await readJsonBody(req);
   if (typeof body.text !== 'string' || !body.text.trim() || body.text.length > 2000) {
@@ -187,7 +219,7 @@ async function handleExtract(req, res) {
     return;
   }
 
-  const aiResult = await callClaude(body.text);
+  const aiResult = (await callGemini(body.text)) || (await callClaude(body.text));
   // ai flopped so keywords carry the team
   const extracted = aiResult || keywordExtract(body.text);
   const source = aiResult ? 'ai' : 'keywords';
