@@ -44,6 +44,96 @@ const ROUTE = "#1F2A1D";
 const SAFE = "#2F7D4F";
 
 const $ = id => document.getElementById(id);
+const NEPALI = {
+  "Is the road open?": "बाटो खुला छ?",
+  "Check your highway for landslides before you leave. Bato Khulla reads road news, marks danger on the map, and finds a safer road.": "यात्रा सुरु गर्नु अघि आफ्नो राजमार्गमा पहिरो छ कि छैन हेर्नुहोस्। बाटो खुलाले सडकको समाचार पढ्छ, खतरा नक्सामा देखाउँछ र सुरक्षित बाटो खोज्छ।",
+  "Open hazard map": "खतरा नक्सा खोल्नुहोस्",
+  "How it works": "यो कसरी चल्छ",
+  "Landslide · Live": "पहिरो · अहिले चालु",
+  "Flood · Later": "बाढी · पछि",
+  "Earthquake · Later": "भूकम्प · पछि",
+  "Glacial lake flood · Later": "हिमताल बाढी · पछि",
+  "Real": "वास्तविक",
+  "Simulation": "सिमुलेसन",
+  "Plan your trip": "यात्राको योजना",
+  "Start": "सुरु हुने ठाउँ",
+  "Destination": "गन्तव्य",
+  "Swap start and destination": "सुरु र गन्तव्य साट्नुहोस्",
+  "Check the road": "बाटो जाँच्नुहोस्",
+  "Select start": "सुरु हुने ठाउँ छान्नुहोस्",
+  "Select destination": "गन्तव्य छान्नुहोस्",
+  "Save for offline use": "इन्टरनेट बिना चलाउन सेभ गर्नुहोस्",
+  "Online": "इन्टरनेट छ",
+  "No internet": "इन्टरनेट छैन",
+  "Latest reports": "पछिल्ला खबरहरू",
+  "Simulated news feed": "सिमुलेसनका खबरहरू",
+  "Restart": "फेरि सुरु",
+  "Blocked": "बाटो बन्द",
+  "One-way or warning": "एकतर्फी वा सावधानी",
+  "Your route": "तपाईंको बाटो",
+  "Safer route": "सुरक्षित बाटो",
+  "Back": "पछाडि",
+  "Clear": "खुला",
+  "One-way": "एकतर्फी",
+  "Warning": "सावधान",
+  "Checking…": "जाँच हुँदैछ…",
+  "Finding the road route.": "बाटो खोजिँदैछ।",
+  "No route": "बाटो भेटिएन",
+  "No blockage reported on this route.": "यो बाटोमा कुनै अवरोधको खबर छैन।",
+  "One-way traffic at {names}. Expect delay and drive with care.": "{names} मा एकतर्फी यातायात छ। ढिलाइ हुन सक्छ, सावधानीसाथ चलाउनुहोस्।",
+  "Hazard reported at {names}. Expect delay and drive with care.": "{names} मा खतराको खबर छ। सावधानीसाथ चलाउनुहोस्।",
+  "Blocked at {names}. Take the safer route via {via}.": "{names} मा बाटो बन्द छ। {via} हुँदै सुरक्षित बाटो जानुहोस्।",
+  "Blocked at {names}. No safe road found. Wait until the road opens.": "{names} मा बाटो बन्द छ। सुरक्षित बाटो भेटिएन। बाटो नखुलेसम्म पर्खनुहोस्।",
+  "{km} km, {time}": "{km} किमी, {time}",
+  "Safer route: {km} km, {time}": "सुरक्षित बाटो: {km} किमी, {time}",
+  "about {h} h {m} min": "लगभग {h} घण्टा {m} मिनेट",
+  "about {m} min": "लगभग {m} मिनेट",
+  " and ": " र ",
+  "A traveller checks Kathmandu to Chitwan.": "एक यात्रीले काठमाडौंदेखि चितवनसम्मको बाटो हेर्छन्।",
+  "Bato Khulla AI reads the news: landslide at Malekhu.": "बाटो खुला AI ले समाचार पढ्छ: मलेखुमा पहिरो।",
+  "It finds a safer road via Hetauda.": "हेटौंडा हुँदै सुरक्षित बाटो भेटियो।",
+  "Saved on your phone, so it works with no signal too.": "फोनमै सेभ हुन्छ, त्यसैले नेटवर्क नहुँदा पनि चल्छ।",
+  "Loading the live demo…": "प्रत्यक्ष डेमो खुल्दैछ…",
+  "Eek! Landslide ahead!": "आत्था! अगाडि पहिरो!",
+  "Taking the green road…": "हरियो बाटो लिन्छु…",
+  "Safe road. Made it!": "सुरक्षित पुगियो!",
+  "Road is clear. Made it!": "बाटो खुला, पुगियो!",
+  "Made it! Slow down near the yellow sign.": "पुगियो! पहेँलो चिन्ह नजिक बिस्तारै।",
+  "Landslide! Let us wait here.": "पहिरो! यहीँ पर्खौं।"
+};
+
+let lang = "en";
+try { lang = localStorage.getItem("bk-lang") || "en"; } catch {}
+const originals = new WeakMap();
+
+function t(text, vars = {}) {
+  let out = lang === "ne" && NEPALI[text] ? NEPALI[text] : text;
+  for (const [k, v] of Object.entries(vars)) out = out.replaceAll(`{${k}}`, v);
+  return out;
+}
+
+function applyLang() {
+  document.documentElement.lang = lang === "ne" ? "ne" : "en";
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: node => (node.parentElement.closest("#map, .lang-btn") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+  });
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!originals.has(node)) originals.set(node, node.nodeValue);
+    const en = originals.get(node);
+    const key = en.trim();
+    if (!NEPALI[key]) continue;
+    node.nodeValue = en.replace(key, lang === "ne" ? NEPALI[key] : key);
+  }
+  for (const btn of document.querySelectorAll(".lang-btn")) btn.textContent = lang === "ne" ? "English" : "नेपाली";
+}
+
+function toggleLang() {
+  lang = lang === "ne" ? "en" : "ne";
+  try { localStorage.setItem("bk-lang", lang); } catch {}
+  applyLang();
+  if (!$("answer").hidden) checkRoad(false);
+}
+
 const map = L.map("map", { zoomControl: false, attributionControl: true });
 L.control.zoom({ position: "bottomright" }).addTo(map);
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}", {
@@ -159,7 +249,7 @@ async function fetchRoute(points) {
 function duration(hours) {
   const h = Math.floor(hours);
   const m = Math.round((hours - h) * 60);
-  return h ? `about ${h} h ${m} min` : `about ${m} min`;
+  return h ? t("about {h} h {m} min", { h, m }) : t("about {m} min", { m });
 }
 
 function fitPad() {
@@ -172,9 +262,9 @@ function placeById(id) {
 
 function setAnswer(state, word, message, meta) {
   $("answer").hidden = false;
-  $("answer-word").textContent = word;
+  $("answer-word").textContent = t(word);
   $("answer-word").className = `answer-word is-${state}`;
-  $("answer-message").textContent = message;
+  $("answer-message").textContent = t(message);
   $("answer-meta").textContent = meta;
 }
 
@@ -210,15 +300,15 @@ async function checkRoad(fitMap) {
   const dangers = dangersOn(main.path);
   const red = dangers.filter(d => isRed(d.hazard.status));
   const yellow = dangers.filter(d => isYellow(d.hazard.status));
-  const names = list => list.map(d => d.spot.name).join(" and ");
-  const routeMeta = `${main.km} km, ${duration(main.hours)}`;
+  const names = list => list.map(d => d.spot.name).join(t(" and "));
+  const routeMeta = t("{km} km, {time}", { km: main.km, time: duration(main.hours) });
 
   if (!red.length) {
     drawLine(main.path, ROUTE, false);
     drawEnds(from, to);
     if (yellow.length) {
       const oneWay = yellow.some(d => d.hazard.status === "one-way");
-      setAnswer("warning", oneWay ? "One-way" : "Warning", `${oneWay ? "One-way traffic" : "Hazard reported"} at ${names(yellow)}. Expect delay and drive with care.`, routeMeta);
+      setAnswer("warning", oneWay ? "One-way" : "Warning", t(oneWay ? "One-way traffic at {names}. Expect delay and drive with care." : "Hazard reported at {names}. Expect delay and drive with care.", { names: names(yellow) }), routeMeta);
     } else {
       setAnswer("clear", "Clear", "No blockage reported on this route.", routeMeta);
     }
@@ -242,12 +332,12 @@ async function checkRoad(fitMap) {
   if (safe) {
     drawLine(safe.path, SAFE, false);
     drawEnds(from, to);
-    setAnswer("blocked", "Blocked", `Blocked at ${names(red)}. Take the safer route via ${safe.via}.`, `Safer route: ${safe.km} km, ${duration(safe.hours)}`);
+    setAnswer("blocked", "Blocked", t("Blocked at {names}. Take the safer route via {via}.", { names: names(red), via: safe.via }), t("Safer route: {km} km, {time}", { km: safe.km, time: duration(safe.hours) }));
     if (fitMap) map.fitBounds([...main.path, ...safe.path], fitPad());
     if (fitMap) walkAroundDanger(main.path, red[0].index, safe.path);
   } else {
     drawEnds(from, to);
-    setAnswer("blocked", "Blocked", `Blocked at ${names(red)}. No safe road found. Wait until the road opens.`, routeMeta);
+    setAnswer("blocked", "Blocked", t("Blocked at {names}. No safe road found. Wait until the road opens.", { names: names(red) }), routeMeta);
     if (fitMap) map.fitBounds(main.path, fitPad());
     if (fitMap) walk(main.path, Math.max(0, red[0].index - 2)).then(ok => ok && say("Landslide! Let us wait here.", true));
   }
@@ -444,7 +534,7 @@ function say(text, scared) {
   if (!el) return;
   el.classList.toggle("is-scared", scared);
   el.classList.remove("is-walking");
-  el.querySelector(".bubble").textContent = text;
+  el.querySelector(".bubble").textContent = t(text);
 }
 
 function walk(path, stopIndex) {
@@ -505,7 +595,7 @@ let demoOn = true;
 
 function caption(step, text) {
   $("demo-step").textContent = step;
-  $("demo-text").textContent = text;
+  $("demo-text").textContent = t(text);
 }
 
 function drawAnimated(path, color, dashed, ms) {
@@ -681,7 +771,7 @@ function updateOnline() {
   const savedAt = stored("bk-saved-at");
   const syncAt = stored("bk-last-sync");
   document.body.classList.toggle("is-offline", !online);
-  $("offline-state").textContent = online ? "Online" : "No internet";
+  $("offline-state").textContent = t(online ? "Online" : "No internet");
   $("offline-state").className = `offline-state ${online ? "is-online" : "is-off"}`;
   if (online) {
     $("offline-text").textContent = savedAt
@@ -706,3 +796,7 @@ window.addEventListener("offline", updateOnline);
 updateOnline();
 
 if (hashMode !== "map" && hashMode !== "sim") runDemo();
+
+for (const btn of document.querySelectorAll(".lang-btn")) btn.addEventListener("click", toggleLang);
+if (new URLSearchParams(location.search).get("lang") === "ne") lang = "ne";
+applyLang();

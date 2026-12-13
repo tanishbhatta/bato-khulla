@@ -764,3 +764,9 @@ select.field { appearance: auto; cursor: pointer; }
 }
 
 .is-landing .leaflet-control-zoom { display: none; }
+
+.landing-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lang-btn { min-height: 36px; padding: 0 14px; font-family: var(--font); font-size: 14px; font-weight: 700; color: var(--cream); background-color: var(--ink); border: none; border-radius: var(--radius-md); cursor: pointer; }
+.topbar-right { display: flex; gap: 8px; }
+.topbar-right .lang-btn { min-height: 40px; box-shadow: var(--shadow); }
+:lang(ne) body, html[lang="ne"] body { line-height: 1.55; }
