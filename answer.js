@@ -25,19 +25,22 @@ function answerFor(to, reports, now) {
   const oneWay = route.spots.map(id => latestBySpot.get(id)).filter(report => report && report.status === "one-way");
   let state = "clear";
   let message = "Clear. No blockage reported.";
+  let spotIds = [];
 
   if (blocked.length) {
     state = "blocked";
     const names = blocked.map(report => spots.find(spot => spot.id === report.spotId).name);
     const firstSpot = spots.find(spot => spot.id === blocked[0].spotId);
     message = `Blocked at ${names.join(" and ")}. ${firstSpot.alternative || route.alternative}.`;
+    spotIds = blocked.map(report => report.spotId);
   } else if (oneWay.length) {
     state = "one-way";
     const name = spots.find(spot => spot.id === oneWay[0].spotId).name;
     message = `One-way at ${name}. Expect delay.`;
+    spotIds = [oneWay[0].spotId];
   }
 
-  return { to, state, message, spotIds: latestReports.map(report => report.spotId), updatedAt, stale };
+  return { to, state, message, spotIds, updatedAt, stale };
 }
 
 module.exports = { answerFor };

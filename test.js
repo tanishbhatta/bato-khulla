@@ -35,18 +35,27 @@ const report = (spotId, status, createdAt, verified = true) => ({
 const blocked = answerFor("chitwan", [report("ghoptebhir", "blocked", now - 1000)], now);
 assert.equal(blocked.state, "blocked");
 assert.equal(blocked.message, "Blocked at Ghoptebhir. Wait, or use Tribhuvan Highway via Hetauda.");
-assert.deepEqual(blocked.spotIds.includes("ghoptebhir"), true);
+assert.deepEqual(blocked.spotIds, ["ghoptebhir"]);
 assert.equal(blocked.stale, false);
 
 const oneWay = answerFor("chitwan", [report("jalbire", "one-way", now - 1000)], now);
 assert.equal(oneWay.state, "one-way");
 assert.equal(oneWay.message, "One-way at Jalbire. Expect delay.");
+assert.deepEqual(oneWay.spotIds, ["jalbire"]);
 
 const clear = answerFor("chitwan", [], now);
 assert.equal(clear.state, "clear");
 assert.equal(clear.message, "Clear. No blockage reported.");
+assert.deepEqual(clear.spotIds, []);
 assert.equal(clear.updatedAt, null);
 assert.equal(clear.stale, true);
+
+const multipleBlocked = answerFor("chitwan", [
+  report("ghoptebhir", "blocked", now - 2000),
+  report("jalbire", "blocked", now - 1000)
+], now);
+assert.equal(multipleBlocked.message, "Blocked at Ghoptebhir and Jalbire. Wait, or use Tribhuvan Highway via Hetauda.");
+assert.deepEqual(multipleBlocked.spotIds, ["ghoptebhir", "jalbire"]);
 
 const reopened = answerFor("chitwan", [
   report("ghoptebhir", "blocked", now - 60_000),
