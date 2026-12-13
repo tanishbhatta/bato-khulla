@@ -10,6 +10,10 @@ On 20 July 2026, landslides blocked **nine highways at once**. Heavier monsoon r
 
 **The news was everywhere. The answer was nowhere.**
 
+## The solution
+
+Bato Khulla turns scattered road posts into one clear answer. An operator pastes a road update, AI extracts the facts, and verified blockages appear on the map. A traveller picks a start and a destination and instantly sees whether the road is clear, where it is blocked, and which safer route to take.
+
 ## Who it is for
 
 - **Travellers with no signal.** The app saves the map, danger zones and main routes while online. On a mountain road with no network, it still opens and shows the last known hazards and a safe route.
@@ -52,6 +56,22 @@ The system does not trust it blindly:
 ## Tech stack
 
 Plain HTML, CSS and JavaScript, with a single Node.js server and no dependencies. Automated tests cover place matching, the keyword reader and route answers.
+
+## Credits
+
+**Libraries and services**
+
+- Leaflet: interactive map
+- OpenStreetMap: place coordinates and road data
+- OSRM: road routing
+- Esri: terrain and road map layers
+- Google Gemini: reads road posts inside the app
+
+**AI tools used to build this project**
+
+- Claude Code (Anthropic): planning, code review and parts of the code
+- Codex (OpenAI), Antigravity (Google) and Cursor: coding assistants used by the team
+- Claude: research on landslide news reports used to build the list of known spots
 
 ## Roadmap
 
