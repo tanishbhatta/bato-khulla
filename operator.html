@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bato Khulla? · Operator</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="operator.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="operator.js" defer></script>
+</head>
+<body class="operator-page">
+  <main>
+    <div id="map" class="operator-map" aria-label="Road status map"></div>
+    <section class="panel operator-panel" aria-labelledby="page-title">
+      <header class="operator-header">
+        <h1 id="page-title">Bato Khulla? · Operator</h1>
+        <p lang="ne">बाटो खुला?</p>
+      </header>
+
+      <form id="report-form">
+        <div class="operator-field-group">
+          <label for="post-text">Paste a road post</label>
+          <textarea class="field" id="post-text" name="text" rows="6" maxlength="2000" required></textarea>
+        </div>
+        <button class="button operator-action" id="read-button" type="button">Read post</button>
+
+        <div id="result-fields" class="operator-results" hidden>
+          <div class="operator-field-group">
+            <label for="place">Place</label>
+            <input class="field" id="place" name="place" type="text">
+          </div>
+          <div class="operator-field-group">
+            <label for="highway">Highway</label>
+            <select class="field" id="highway" name="highway">
+              <option value="prithvi">Prithvi</option>
+              <option value="mugling-narayanghat">Mugling–Narayanghat</option>
+              <option value="araniko">Araniko</option>
+              <option value="">Unknown</option>
+            </select>
+          </div>
+          <fieldset class="operator-status-group">
+            <legend>Status</legend>
+            <div class="operator-status-options">
+              <label class="operator-status-option"><input type="radio" name="status" value="blocked"><span>Blocked</span></label>
+              <label class="operator-status-option"><input type="radio" name="status" value="one-way"><span>One-way</span></label>
+              <label class="operator-status-option"><input type="radio" name="status" value="open"><span>Open</span></label>
+            </div>
+          </fieldset>
+          <div class="operator-field-group">
+            <label for="time">Time</label>
+            <input class="field" id="time" name="time" type="text">
+          </div>
+          <p id="verification-badge" class="operator-badge" aria-live="polite"></p>
+          <p id="source-note" class="operator-source"></p>
+          <button class="button operator-action" id="save-button" type="submit" disabled>Save report</button>
+        </div>
+        <p id="form-message" class="operator-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="operator-report-section" aria-labelledby="reports-title">
+        <h2 id="reports-title">Reports</h2>
+        <ul id="reports-list" class="operator-reports" aria-live="polite"></ul>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
