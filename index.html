@@ -7,46 +7,109 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div id="map" role="region" aria-label="Map of highways and landslide spots"></div>
+<body class="is-landing">
+  <div id="map" role="region" aria-label="Terrain map of highways and landslide zones"></div>
 
-  <main class="panel">
-    <p class="brand">Bato Khulla? · <span lang="ne">बाटो खुला?</span></p>
-    <h1 class="panel-title">Is the road open?</h1>
-
-    <section id="step-from">
-      <p class="step-count">Step 1 of 2</p>
-      <h2 class="step-title" id="from-title">Where are you starting?</h2>
-      <div class="place-grid" id="from-grid" role="group" aria-labelledby="from-title"></div>
-    </section>
-
-    <section id="step-to" hidden>
-      <p class="step-count">Step 2 of 2</p>
-      <h2 class="step-title" id="to-title">Where are you going?</h2>
-      <p class="trip-line" id="to-trip"></p>
-      <div class="place-grid" id="to-grid" role="group" aria-labelledby="to-title"></div>
-      <button type="button" class="link-btn" id="back-btn">Back</button>
-    </section>
-
-    <section id="step-answer" class="answer" aria-live="polite" hidden>
-      <p class="trip-line" id="answer-trip"></p>
-      <div class="answer-status">
-        <span id="answer-dot" class="status-dot" aria-hidden="true"></span>
-        <span id="answer-word" class="status-word"></span>
+  <section id="landing" class="landing">
+    <div class="landing-copy">
+      <p class="brand">Bato Khulla? · <span lang="ne">बाटो खुला?</span></p>
+      <h1 class="landing-title">Is the road open?</h1>
+      <p class="landing-lede">Check your highway for landslides before you leave. Bato Khulla reads road news, marks danger on the map, and finds a safer road.</p>
+      <div class="landing-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="open-map">Open hazard map</button>
+        <button type="button" class="btn btn-lg" id="open-info">How it works</button>
       </div>
-      <p id="answer-message" class="answer-message"></p>
-      <p id="answer-meta" class="answer-meta"></p>
-      <p id="answer-stale" class="answer-stale" hidden></p>
-      <button type="button" class="btn btn-primary restart-btn" id="restart-btn">Check another trip</button>
-    </section>
+    </div>
+
+    <div class="stack" aria-hidden="true">
+      <div class="layer layer-5"><span>Wildfire</span><em>Later</em></div>
+      <div class="layer layer-4"><span>Glacial lake flood</span><em>Later</em></div>
+      <div class="layer layer-3"><span>Earthquake</span><em>Later</em></div>
+      <div class="layer layer-2"><span>Flood</span><em>Later</em></div>
+      <div class="layer layer-1" id="landslide-layer"><span>Landslide</span><em>Live</em></div>
+    </div>
+  </section>
+
+  <section id="info" class="info" hidden>
+    <div class="info-body">
+      <button type="button" class="link-btn" id="info-back">Back</button>
+      <h1>How Bato Khulla works</h1>
+      <p>Bato Khulla tells a traveller if a highway is open before the trip starts. Monsoon landslides block Nepal's main highways many times each year. Road news exists, but it is spread across police posts, news sites and social media, in English and Nepali.</p>
+
+      <h2>What happens to a road report</h2>
+      <ol>
+        <li>An operator pastes a road post, or the system collects a news line.</li>
+        <li>The AI (a language model) reads the text and returns four facts: place, highway, status and time.</li>
+        <li>The server compares the place with our list of known landslide spots. A match is "verified". No match is "unverified", and the map does not show it.</li>
+        <li>The operator checks the facts and saves the report.</li>
+        <li>The map shows the spot as a red zone (blocked) or a yellow zone (one-way or warning).</li>
+      </ol>
+
+      <h2>What the traveller sees</h2>
+      <ol>
+        <li>The traveller selects a start and a destination.</li>
+        <li>The map draws the real road route.</li>
+        <li>If the route passes a red zone, the app says where the road is blocked and draws a safer route, if one exists.</li>
+      </ol>
+
+      <h2>Real and Simulation</h2>
+      <p><strong>Real</strong> shows only reports that an operator saved. <strong>Simulation</strong> plays a made-up monsoon day so you can see how the system reacts. Every simulated report is marked "Simulated". No simulated report is real news.</p>
+
+      <h2>Limits</h2>
+      <ul>
+        <li>The system knows only the landslide spots on its list. A new spot shows as "unverified" until an operator adds it.</li>
+        <li>An answer is only as recent as the last report. The app shows the age of every report.</li>
+        <li>Routes come from OpenStreetMap road data. Road distances and times are estimates.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <p class="topbar-brand">Bato Khulla?</p>
+      <div class="tabs" role="tablist" aria-label="Data mode">
+        <button type="button" role="tab" class="tab" id="tab-real" aria-selected="true">Real</button>
+        <button type="button" role="tab" class="tab" id="tab-sim" aria-selected="false">Simulation</button>
+      </div>
+      <button type="button" class="link-btn" id="app-info">How it works</button>
+    </header>
+
+    <aside class="side">
+      <section class="card">
+        <h2 class="card-title">Plan your trip</h2>
+        <label class="label" for="from">Start</label>
+        <select class="field" id="from"></select>
+        <button type="button" class="swap" id="swap">Swap start and destination</button>
+        <label class="label" for="to">Destination</label>
+        <select class="field" id="to"></select>
+        <button type="button" class="btn btn-primary wide" id="check" disabled>Check the road</button>
+      </section>
+
+      <section class="card" id="answer" aria-live="polite" hidden>
+        <p class="trip-line" id="answer-trip"></p>
+        <p class="answer-word" id="answer-word"></p>
+        <p class="answer-message" id="answer-message"></p>
+        <p class="answer-meta" id="answer-meta"></p>
+      </section>
+
+      <section class="card">
+        <div class="feed-head">
+          <h2 class="card-title" id="feed-title">Latest reports</h2>
+          <button type="button" class="btn btn-sm" id="sim-restart" hidden>Restart</button>
+        </div>
+        <p class="feed-status" id="feed-status"></p>
+        <p class="sources" id="sources" hidden>Sources checked: The Kathmandu Post, eKantipur, Nepal Police posts, Reddit r/Nepal</p>
+        <ul class="feed" id="feed"></ul>
+      </section>
+    </aside>
 
     <ul class="legend" aria-label="Map key">
-      <li><span class="zone zone-blocked" aria-hidden="true"></span>Blocked</li>
-      <li><span class="zone zone-one-way" aria-hidden="true"></span>One-way</li>
-      <li><span class="status-dot status-nodata" aria-hidden="true"></span>Landslide spot</li>
-      <li><span class="route-swatch" aria-hidden="true"></span>Your road</li>
+      <li><span class="key key-red"></span>Blocked</li>
+      <li><span class="key key-yellow"></span>One-way or warning</li>
+      <li><span class="key key-route"></span>Your route</li>
+      <li><span class="key key-safe"></span>Safer route</li>
     </ul>
-  </main>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="traveller.js"></script>
