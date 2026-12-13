@@ -336,7 +336,7 @@ Layout idea from **windy.com**: a full-screen map with small floating panels on 
 
 **Map (keep it windy-like):**
 - Leaflet 1.9.4 from `https://unpkg.com/leaflet@1.9.4/dist/leaflet.css` and `.../leaflet.js`.
-- Dark tiles: `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png`, attribution `© OpenStreetMap contributors © CARTO`.
+- Dark tiles (no key needed; CARTO now requires one, so don't use it): base `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}` plus labels on top `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, both `maxZoom: 16`, attribution `Tiles © Esri, © OpenStreetMap contributors`. Note it's `{y}/{x}`, not `{x}/{y}`.
 - Map fills the whole viewport behind everything. Zoom control bottom-right.
 - Start view: `fitBounds([[27.55, 84.35], [28.05, 86.05]])` (covers all three routes).
 - Pins: `L.circleMarker`, radius 9, fill = status colour, fillOpacity 1, stroke `#E5E8CE` weight 2. Spot with no status → radius 5, `--nodata`. Popup: name, status word, "updated X min ago".
@@ -437,8 +437,8 @@ Files never overlap, so there are no conflicts. If git ever reports one, stop an
 ## 12. Demo script (3 min)
 1. Story: Dashain 2025, Tuinkhola landslide, ~11,500 vehicles, two nights on the road.
 2. Phone: tap **Chitwan** → "Clear".
-3. Laptop: paste `सुख्खा पहिरो खस्दा पृथ्वी राजमार्ग घोप्टेभीरमा दुवैतर्फ अवरुद्ध।` → Read post → Save → red pin.
-4. Phone: tap **Chitwan** → "Blocked at Ghoptebhir. Wait, or use Tribhuvan Highway via Hetauda."
+3. Laptop: paste `मलेखुमा सुख्खा पहिरो खस्दा पृथ्वी राजमार्ग अवरुद्ध` → Read post → Save → red pin at Malekhu.
+4. Phone: tap **Chitwan** → "Blocked at Malekhu. Wait, or use Tribhuvan Highway via Hetauda."
 5. Laptop: paste `Pahiro at Simle bend, Prithvi rajmarga, one-way.` → **Unverified**, no pin. "We never guess."
 6. Close: climate change brings heavier monsoon rain and more blocked roads. AI turns scattered posts into one clear answer.
 
