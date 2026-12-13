@@ -31,11 +31,27 @@ const prithviSpots = spots.filter(spot => spot.highway === "prithvi").map(spot =
 const muglingSpots = spots.filter(spot => spot.highway === "mugling-narayanghat").map(spot => spot.id);
 const aranikoSpots = spots.filter(spot => spot.highway === "araniko").map(spot => spot.id);
 
-const routes = {
-  pokhara: { name: "Pokhara", spots: prithviSpots, alternative: "Wait, or go via Hetauda–Narayanghat–Mugling" },
-  chitwan: { name: "Chitwan", spots: [...prithviSpots, ...muglingSpots], alternative: "Wait, or use Tribhuvan Highway via Hetauda" },
-  kodari: { name: "Kodari", spots: aranikoSpots, alternative: "Wait. No other road" },
-  dhulikhel: { name: "Dhulikhel", spots: ["sanga", "dhulikhel"], alternative: "Use Bhaktapur–Nala road" }
+const places = {
+  kathmandu: { name: "Kathmandu", lat: 27.7083, lng: 85.3206 },
+  mugling: { name: "Mugling", lat: 27.8568, lng: 84.5619 },
+  chitwan: { name: "Chitwan", lat: 27.6812, lng: 84.4302 },
+  pokhara: { name: "Pokhara", lat: 28.2095, lng: 83.9914 },
+  dhulikhel: { name: "Dhulikhel", lat: 27.6189, lng: 85.5529 },
+  kodari: { name: "Kodari", lat: 27.9646, lng: 85.9569 }
 };
 
-module.exports = { spots, routes };
+// path points are osm town coords along the road, close enough to draw it
+const roads = [
+  { from: "kathmandu", to: "mugling", spots: prithviSpots, alternative: "Wait, or use Tribhuvan Highway via Hetauda",
+    path: [[27.7083, 85.3206], [27.7171, 85.1518], [27.8137, 84.8272], [27.8568, 84.5619]] },
+  { from: "mugling", to: "chitwan", spots: muglingSpots, alternative: "Wait, or go round via Pokhara and the Kaligandaki Corridor",
+    path: [[27.8568, 84.5619], [27.8248, 84.5225], [27.6812, 84.4302]] },
+  { from: "mugling", to: "pokhara", spots: [], alternative: "Wait",
+    path: [[27.8568, 84.5619], [28.2095, 83.9914]] },
+  { from: "kathmandu", to: "dhulikhel", spots: ["sanga", "dhulikhel"], alternative: "Use Bhaktapur–Nala road",
+    path: [[27.7083, 85.3206], [27.6405, 85.4822], [27.6474, 85.5175], [27.6189, 85.5529]] },
+  { from: "dhulikhel", to: "kodari", spots: aranikoSpots.filter(id => id !== "sanga" && id !== "dhulikhel"), alternative: "Wait. No other road",
+    path: [[27.6189, 85.5529], [27.7878, 85.8996], [27.9646, 85.9569]] }
+];
+
+module.exports = { spots, places, roads };

@@ -1,14 +1,36 @@
-const { routes, spots } = require("./spots");
+const { spots, places, roads } = require("./spots");
 
-function answerFor(to, reports, now) {
-  const route = routes[to];
-  if (!route) return null;
+function tripRoads(from, to) {
+  const queue = [[from, []]];
+  const seen = new Set([from]);
+  while (queue.length) {
+    const [at, trail] = queue.shift();
+    if (at === to) return trail;
+    for (const road of roads) {
+      const next = road.from === at ? road.to : road.to === at ? road.from : null;
+      if (!next || seen.has(next)) continue;
+      seen.add(next);
+      queue.push([next, [...trail, { road, reversed: road.to === at }]]);
+    }
+  }
+  return null;
+}
 
-  const routeSpotIds = new Set(route.spots);
+function answerFor(from, to, reports, now) {
+  if (!Object.hasOwn(places, from) || !Object.hasOwn(places, to) || from === to) return null;
+  const trip = tripRoads(from, to);
+  if (!trip) return null;
+
+  const spotRoad = new Map();
+  for (const { road } of trip) for (const id of road.spots) spotRoad.set(id, road);
+  const path = trip.flatMap(({ road, reversed }, i) => {
+    const points = reversed ? [...road.path].reverse() : road.path;
+    return i === 0 ? points : points.slice(1);
+  });
+
   const latestBySpot = new Map();
-
   for (const report of reports) {
-    if (!report.verified || !routeSpotIds.has(report.spotId)) continue;
+    if (!report.verified || !spotRoad.has(report.spotId)) continue;
     const current = latestBySpot.get(report.spotId);
     if (!current || Date.parse(report.createdAt) > Date.parse(current.createdAt)) {
       latestBySpot.set(report.spotId, report);
@@ -21,26 +43,26 @@ function answerFor(to, reports, now) {
     return newest;
   }, null);
   const stale = !updatedAt || now - Date.parse(updatedAt) > 6 * 60 * 60 * 1000;
-  const blocked = route.spots.map(id => latestBySpot.get(id)).filter(report => report && report.status === "blocked");
-  const oneWay = route.spots.map(id => latestBySpot.get(id)).filter(report => report && report.status === "one-way");
+  const blocked = latestReports.filter(report => report.status === "blocked");
+  const oneWay = latestReports.filter(report => report.status === "one-way");
+  const nameOf = id => spots.find(spot => spot.id === id).name;
   let state = "clear";
   let message = "Clear. No blockage reported.";
   let spotIds = [];
 
   if (blocked.length) {
     state = "blocked";
-    const names = blocked.map(report => spots.find(spot => spot.id === report.spotId).name);
-    const firstSpot = spots.find(spot => spot.id === blocked[0].spotId);
-    message = `Blocked at ${names.join(" and ")}. ${firstSpot.alternative || route.alternative}.`;
     spotIds = blocked.map(report => report.spotId);
+    const firstSpot = spots.find(spot => spot.id === spotIds[0]);
+    const alternative = firstSpot.alternative || spotRoad.get(firstSpot.id).alternative;
+    message = `Blocked at ${spotIds.map(nameOf).join(" and ")}. ${alternative}.`;
   } else if (oneWay.length) {
     state = "one-way";
-    const name = spots.find(spot => spot.id === oneWay[0].spotId).name;
-    message = `One-way at ${name}. Expect delay.`;
-    spotIds = [oneWay[0].spotId];
+    spotIds = oneWay.map(report => report.spotId);
+    message = `One-way at ${spotIds.map(nameOf).join(" and ")}. Expect delay.`;
   }
 
-  return { to, state, message, spotIds, updatedAt, stale };
+  return { from, to, state, message, spotIds, updatedAt, stale, path };
 }
 
 module.exports = { answerFor };
