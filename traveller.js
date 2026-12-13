@@ -13,7 +13,17 @@ const PLACES = [
   { id: "banepa", name: "Banepa", lat: 27.6474, lng: 85.5175 },
   { id: "dhulikhel", name: "Dhulikhel", lat: 27.6189, lng: 85.5529 },
   { id: "barhabise", name: "Barhabise", lat: 27.7878, lng: 85.8996 },
-  { id: "kodari", name: "Kodari", lat: 27.9646, lng: 85.9569 }
+  { id: "kodari", name: "Kodari", lat: 27.9646, lng: 85.9569 },
+  { id: "lalitpur", name: "Lalitpur", lat: 27.6766, lng: 85.3166 },
+  { id: "bhaktapur", name: "Bhaktapur", lat: 27.6711, lng: 85.4262 },
+  { id: "dhadingbesi", name: "Dhading Besi", lat: 27.9116, lng: 84.8931 },
+  { id: "gorkha", name: "Gorkha", lat: 27.9567, lng: 84.5597 },
+  { id: "damauli", name: "Damauli", lat: 27.9828, lng: 84.2656 },
+  { id: "butwal", name: "Butwal", lat: 27.7004, lng: 83.4658 },
+  { id: "birgunj", name: "Birgunj", lat: 27.0135, lng: 84.8764 },
+  { id: "janakpur", name: "Janakpur", lat: 26.7285, lng: 85.9249 },
+  { id: "biratnagar", name: "Biratnagar", lat: 26.4623, lng: 87.2816 },
+  { id: "nepalgunj", name: "Nepalgunj", lat: 28.1023, lng: 81.6623 }
 ];
 const DETOURS = [{ name: "Hetauda", lat: 27.4296, lng: 85.0327 }];
 
