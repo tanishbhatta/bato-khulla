@@ -80,10 +80,10 @@ const NEPALI = {
   "Finding the road route.": "बाटो खोजिँदैछ।",
   "No route": "बाटो भेटिएन",
   "No blockage reported on this route.": "यो बाटोमा कुनै अवरोधको खबर छैन।",
-  "One-way traffic at {names}. Expect delay and drive with care.": "{names} मा एकतर्फी यातायात छ। ढिलाइ हुन सक्छ, सावधानीसाथ चलाउनुहोस्।",
-  "Hazard reported at {names}. Expect delay and drive with care.": "{names} मा खतराको खबर छ। सावधानीसाथ चलाउनुहोस्।",
-  "Blocked at {names}. Take the safer route via {via}.": "{names} मा बाटो बन्द छ। {via} हुँदै सुरक्षित बाटो जानुहोस्।",
-  "Blocked at {names}. No safe road found. Wait until the road opens.": "{names} मा बाटो बन्द छ। सुरक्षित बाटो भेटिएन। बाटो नखुलेसम्म पर्खनुहोस्।",
+  "One-way traffic at {names}. Expect delay and drive with care.": "{names}मा एकतर्फी यातायात छ। ढिलाइ हुन सक्छ, सावधानीसाथ चलाउनुहोस्।",
+  "Hazard reported at {names}. Expect delay and drive with care.": "{names}मा खतराको खबर छ। सावधानीसाथ चलाउनुहोस्।",
+  "Blocked at {names}. Take the safer route via {via}.": "{names}मा बाटो बन्द छ। {via} हुँदै सुरक्षित बाटो जानुहोस्।",
+  "Blocked at {names}. No safe road found. Wait until the road opens.": "{names}मा बाटो बन्द छ। सुरक्षित बाटो भेटिएन। बाटो नखुलेसम्म पर्खनुहोस्।",
   "{km} km, {time}": "{km} किमी, {time}",
   "Safer route: {km} km, {time}": "सुरक्षित बाटो: {km} किमी, {time}",
   "about {h} h {m} min": "लगभग {h} घण्टा {m} मिनेट",
@@ -103,6 +103,87 @@ const NEPALI = {
   "Dark mode": "अँध्यारो मोड",
   "Light mode": "उज्यालो मोड"
 };
+
+Object.assign(NEPALI, {
+  "Bato Khulla?": "बाटो खुला?",
+  "Bato AI": "बाटो AI",
+  "Simulation": "अभ्यास",
+  "Simulated news feed": "अभ्यासका खबरहरू",
+  "Simulated": "अभ्यास",
+  "Blocked": "बाटो बन्द",
+  "Open": "खुला",
+  "Kathmandu": "काठमाडौं",
+  "Naubise": "नौबिसे",
+  "Malekhu": "मलेखु",
+  "Mugling": "मुग्लिन",
+  "Bharatpur (Chitwan)": "भरतपुर (चितवन)",
+  "Pokhara": "पोखरा",
+  "Hetauda": "हेटौंडा",
+  "Banepa": "बनेपा",
+  "Dhulikhel": "धुलिखेल",
+  "Barhabise": "बाह्रबिसे",
+  "Kodari": "कोदारी",
+  "Lalitpur": "ललितपुर",
+  "Bhaktapur": "भक्तपुर",
+  "Dhading Besi": "धादिङबेसी",
+  "Gorkha": "गोरखा",
+  "Damauli": "दमौली",
+  "Butwal": "बुटवल",
+  "Birgunj": "वीरगञ्ज",
+  "Janakpur": "जनकपुर",
+  "Biratnagar": "विराटनगर",
+  "Nepalgunj": "नेपालगञ्ज",
+  "Jalbire": "जलबिरे",
+  "Sanga": "साँगा",
+  "Ghoptebhir": "घोप्टेभीर",
+  "Krishnabhir": "कृष्णभीर",
+  "Tuinkhola": "तुइनखोला",
+  "The Kathmandu Post": "काठमाडौं पोस्ट",
+  "eKantipur": "ईकान्तिपुर",
+  "Nepal Police post": "नेपाल प्रहरीको पोस्ट",
+  "Reddit r/Nepal": "रेडिट r/Nepal",
+  "Operator report": "अपरेटरको रिपोर्ट",
+  "Report saved by an operator.": "अपरेटरले सेभ गरेको रिपोर्ट।",
+  "Cracks seen on the hill above Malekhu after heavy night rain.": "राति परेको भारी वर्षापछि मलेखुमाथिको पहाडमा चिरा देखियो।",
+  "Landslide blocks Prithvi Highway at Malekhu. Vehicles stopped both ways.": "मलेखुमा पहिरोले पृथ्वी राजमार्ग अवरुद्ध। दुवैतर्फ गाडी रोकिए।",
+  "Jalbire: one-way traffic on Mugling–Narayanghat road after a dry landslide.": "जलबिरे: सुक्खा पहिरोपछि मुग्लिन–नारायणगढ सडकमा एकतर्फी यातायात।",
+  "साँगामा पहिरो, अरनिको राजमार्ग दुवैतर्फ अवरुद्ध।": "साँगामा पहिरो, अरनिको राजमार्ग दुवैतर्फ अवरुद्ध।",
+  "Small rocks falling near Kodari. Drive with care.": "कोदारी नजिक साना ढुङ्गा खसिरहेका छन्। सावधानीसाथ चलाउनुहोस्।",
+  "Malekhu cleared. Two-way traffic resumes on Prithvi Highway.": "मलेखुको पहिरो हटाइयो। पृथ्वी राजमार्गमा दुईतर्फी यातायात सुरु।",
+  "Simulated clock {time}. Next source check in {s} s (every 10 min in real use).": "अभ्यासको समय {time}। अर्को जाँच {s} सेकेन्डमा (वास्तविकमा हरेक १० मिनेटमा)।",
+  "Simulation finished. Select Restart to play it again.": "अभ्यास सकियो। फेरि हेर्न \"फेरि सुरु\" थिच्नुहोस्।",
+  "Checks for new reports every 30 seconds.": "हरेक ३० सेकेन्डमा नयाँ खबर जाँच्छ।",
+  "No reports saved yet. When an operator saves a report, it shows here.": "अहिलेसम्म कुनै खबर सेभ भएको छैन। अपरेटरले खबर सेभ गरेपछि यहाँ देखिन्छ।",
+  "Sources checked: The Kathmandu Post, eKantipur, Nepal Police posts, Reddit r/Nepal": "जाँचिने स्रोत: काठमाडौं पोस्ट, ईकान्तिपुर, नेपाल प्रहरीका पोस्ट, रेडिट r/Nepal",
+  "Save the map, hazards and main routes on this device. Then the app still works when you have no signal on the road.": "नक्सा, खतरा र मुख्य बाटो यही फोनमा सेभ गर्नुहोस्। बाटोमा नेटवर्क नहुँदा पनि एप चल्छ।",
+  "Saved on this device at {time}. If you lose signal, the app shows the saved hazards and routes.": "{time} मा यो फोनमा सेभ भयो। नेटवर्क गएमा सेभ गरिएका खतरा र बाटो देखिन्छन्।",
+  "Showing hazards saved at {time}. Routes to and from Kathmandu work offline. Ask locally before you drive.": "{time} मा सेभ गरिएका खतरा देखाउँदैछ। काठमाडौं आउने-जाने बाटो इन्टरनेट बिना चल्छ। गाडी चलाउनु अघि स्थानीयसँग सोध्नुहोस्।",
+  "No saved data on this device yet.": "यो फोनमा अहिलेसम्म केही सेभ भएको छैन।",
+  "Offline saving needs a secure address (https or localhost). It works on the laptop at localhost.": "इन्टरनेट बिना चलाउन सुरक्षित ठेगाना (https वा localhost) चाहिन्छ। ल्यापटपमा localhost मा चल्छ।",
+  "Saving {done} of {total}…": "{total} मध्ये {done} सेभ हुँदैछ…",
+  "Saved. Save again to update": "सेभ भयो। अपडेट गर्न फेरि थिच्नुहोस्",
+  "Saving failed. Try again": "सेभ भएन। फेरि प्रयास गर्नुहोस्",
+  "{n} min ago": "{n} मिनेट अघि",
+  "{n} h ago": "{n} घण्टा अघि",
+  "How Bato Khulla works": "बाटो खुला कसरी चल्छ",
+  "Bato Khulla tells a traveller if a highway is open before the trip starts. Monsoon landslides block Nepal's main highways many times each year. Road news exists, but it is spread across police posts, news sites and social media, in English and Nepali.": "बाटो खुलाले यात्रा सुरु हुनुअघि नै राजमार्ग खुला छ कि छैन बताउँछ। बर्खाको पहिरोले हरेक वर्ष नेपालका मुख्य राजमार्ग धेरै पटक बन्द गर्छ। सडकको खबर हुन्छ, तर त्यो प्रहरीका पोस्ट, समाचार साइट र सामाजिक सञ्जालमा अंग्रेजी र नेपालीमा छरिएको हुन्छ।",
+  "What happens to a road report": "सडकको खबरमा के हुन्छ",
+  "An operator pastes a road post, or the system collects a news line.": "अपरेटरले सडकको पोस्ट टाँस्छन्, वा प्रणालीले समाचार लिन्छ।",
+  "The AI (a language model) reads the text and returns four facts: place, highway, status and time.": "AI (भाषा मोडेल) ले पाठ पढेर चार कुरा निकाल्छ: ठाउँ, राजमार्ग, अवस्था र समय।",
+  "The server compares the place with our list of known landslide spots. A match is \"verified\". No match is \"unverified\", and the map does not show it.": "सर्भरले त्यो ठाउँलाई चिनिएका पहिरो क्षेत्रको सूचीसँग मिलाउँछ। मिल्यो भने \"पुष्टि भएको\"। मिलेन भने \"पुष्टि नभएको\", र नक्सामा देखाइँदैन।",
+  "The operator checks the facts and saves the report.": "अपरेटरले कुरा जाँचेर रिपोर्ट सेभ गर्छन्।",
+  "The map shows the spot as a red zone (blocked) or a yellow zone (one-way or warning).": "नक्साले त्यो ठाउँलाई रातो (बाटो बन्द) वा पहेँलो (एकतर्फी वा सावधानी) चिन्हले देखाउँछ।",
+  "What the traveller sees": "यात्रीले के देख्छन्",
+  "The traveller selects a start and a destination.": "यात्रीले सुरु हुने ठाउँ र गन्तव्य छान्छन्।",
+  "The map draws the real road route.": "नक्साले सडकको वास्तविक बाटो कोर्छ।",
+  "If the route passes a red zone, the app says where the road is blocked and draws a safer route, if one exists.": "बाटो रातो क्षेत्र भएर जान्छ भने, एपले कहाँ बाटो बन्द छ बताउँछ र सुरक्षित बाटो भए त्यो पनि कोर्छ।",
+  "Real and Simulation": "वास्तविक र अभ्यास",
+  "Real shows only reports that an operator saved. Simulation plays a made-up monsoon day so you can see how the system reacts. Every simulated report is marked \"Simulated\". No simulated report is real news.": "वास्तविकमा अपरेटरले सेभ गरेका खबर मात्र देखिन्छन्। अभ्यासमा बनावटी बर्खे दिन चल्छ, ताकि प्रणालीले कसरी काम गर्छ हेर्न सकियोस्। अभ्यासका सबै खबरमा \"अभ्यास\" लेखिएको हुन्छ। ती वास्तविक समाचार होइनन्।",
+  "Limits": "सीमाहरू",
+  "The system knows only the landslide spots on its list. A new spot shows as \"unverified\" until an operator adds it.": "प्रणालीलाई आफ्नो सूचीका पहिरो क्षेत्र मात्र थाहा छ। नयाँ ठाउँ अपरेटरले नथपेसम्म \"पुष्टि नभएको\" देखिन्छ।",
+  "An answer is only as recent as the last report. The app shows the age of every report.": "जवाफ पछिल्लो खबर जति मात्र ताजा हुन्छ। एपले हरेक खबर कति पुरानो हो देखाउँछ।",
+  "Routes come from OpenStreetMap road data. Road distances and times are estimates.": "बाटो OpenStreetMap को सडक डाटाबाट आउँछ। दूरी र समय अनुमान मात्र हुन्।"
+});
 
 let lang = "en";
 try { lang = localStorage.getItem("bk-lang") || "en"; } catch {}
@@ -134,6 +215,10 @@ function toggleLang() {
   lang = lang === "ne" ? "en" : "ne";
   try { localStorage.setItem("bk-lang", lang); } catch {}
   applyLang();
+  drawZones();
+  updateOnline();
+  if (mode === "sim") renderFeed(simFeed, "");
+  else loadReal();
   if (!$("answer").hidden) checkRoad(false);
 }
 
@@ -171,7 +256,7 @@ function escapeHtml(text) {
 
 function ago(iso) {
   const mins = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
-  return mins < 60 ? `${mins} min ago` : `${Math.round(mins / 60)} h ago`;
+  return mins < 60 ? t("{n} min ago", { n: mins }) : t("{n} h ago", { n: Math.round(mins / 60) });
 }
 
 function hazards() {
@@ -192,9 +277,9 @@ function drawZones() {
     const hazard = hazards()[spot.id];
     if (!hazard || spot.lat === null || !(isRed(hazard.status) || isYellow(hazard.status))) continue;
     const color = isRed(hazard.status) ? RED : YELLOW;
-    const tip = `<strong>${WORD[hazard.status]} · ${escapeHtml(spot.name)}</strong>`
-      + `<p>${escapeHtml(hazard.title)}</p>`
-      + `<small>${escapeHtml(hazard.source)} · ${escapeHtml(hazard.when)}${mode === "sim" ? " · Simulated" : ""}</small>`;
+    const tip = `<strong>${t(WORD[hazard.status])} · ${escapeHtml(t(spot.name))}</strong>`
+      + `<p>${escapeHtml(t(hazard.title))}</p>`
+      + `<small>${escapeHtml(t(hazard.source))} · ${escapeHtml(hazard.when)}${mode === "sim" ? ` · ${t("Simulated")}` : ""}</small>`;
     L.circleMarker([spot.lat, spot.lng], { radius: isRed(hazard.status) ? 38 : 26, weight: 0, fillColor: color, fillOpacity: 0.22, className: "zone-pulse", interactive: false }).addTo(zoneLayer);
     L.marker([spot.lat, spot.lng], { icon: warnIcon(isRed(hazard.status)) })
       .bindTooltip(tip, { sticky: true, className: "hz-tip", direction: "top" })
@@ -283,7 +368,7 @@ function drawLine(path, color, dashed) {
 function drawEnds(from, to) {
   for (const place of [from, to]) {
     L.circleMarker([place.lat, place.lng], { radius: 7, color: ROUTE, weight: 3, fillColor: "#FFFFFF", fillOpacity: 1 })
-      .bindTooltip(place.name, { permanent: true, direction: "top", className: "place-tip" })
+      .bindTooltip(t(place.name), { permanent: true, direction: "top", className: "place-tip" })
       .addTo(routeLayer);
   }
 }
@@ -292,7 +377,7 @@ async function checkRoad(fitMap) {
   const from = placeById($("from").value);
   const to = placeById($("to").value);
   if (!from || !to || from === to) return;
-  $("answer-trip").textContent = `${from.name} → ${to.name}`;
+  $("answer-trip").textContent = `${t(from.name)} → ${t(to.name)}`;
   if (fitMap) setAnswer("loading", "Checking…", "Finding the road route.", "");
 
   let main;
@@ -307,7 +392,7 @@ async function checkRoad(fitMap) {
   const dangers = dangersOn(main.path);
   const red = dangers.filter(d => isRed(d.hazard.status));
   const yellow = dangers.filter(d => isYellow(d.hazard.status));
-  const names = list => list.map(d => d.spot.name).join(t(" and "));
+  const names = list => list.map(d => t(d.spot.name)).join(t(" and "));
   const routeMeta = t("{km} km, {time}", { km: main.km, time: duration(main.hours) });
 
   if (!red.length) {
@@ -356,7 +441,7 @@ function renderFeed(items, emptyText) {
   if (!items.length) {
     const li = document.createElement("li");
     li.className = "feed-empty";
-    li.textContent = emptyText;
+    li.textContent = t(emptyText);
     feed.append(li);
     return;
   }
@@ -364,11 +449,11 @@ function renderFeed(items, emptyText) {
     const li = document.createElement("li");
     li.className = `feed-item is-${isRed(item.status) ? "red" : isYellow(item.status) ? "yellow" : "open"}`;
     const head = document.createElement("strong");
-    head.textContent = `${WORD[item.status] || item.status} · ${item.place}`;
+    head.textContent = `${t(WORD[item.status] || item.status)} · ${t(item.place)}`;
     const body = document.createElement("p");
-    body.textContent = item.title;
+    body.textContent = t(item.title);
     const meta = document.createElement("small");
-    meta.textContent = `${item.source} · ${item.when}${item.simulated ? " · Simulated" : ""}`;
+    meta.textContent = `${t(item.source)} · ${item.when}${item.simulated ? ` · ${t("Simulated")}` : ""}`;
     li.append(head, body, meta);
     feed.append(li);
   }
@@ -396,7 +481,7 @@ async function loadReal() {
         status: r.status, place: r.place || r.spotId, title: r.text || "", source: "Operator report", when: ago(r.createdAt)
       }));
       renderFeed(items, "No reports saved yet. When an operator saves a report, it shows here.");
-      $("feed-status").textContent = "Checks for new reports every 30 seconds.";
+      $("feed-status").textContent = t("Checks for new reports every 30 seconds.");
       drawZones();
     }
   } catch {
@@ -434,8 +519,8 @@ function startSim() {
   simCountdown = setInterval(() => {
     if (mode !== "sim") return;
     $("feed-status").textContent = nextAt
-      ? `Simulated clock ${SIM_EVENTS[Math.max(0, step - 1)].time}. Next source check in ${Math.max(0, Math.ceil((nextAt - Date.now()) / 1000))} s (every 10 min in real use).`
-      : "Simulation finished. Select Restart to play it again.";
+      ? t("Simulated clock {time}. Next source check in {s} s (every 10 min in real use).", { time: SIM_EVENTS[Math.max(0, step - 1)].time, s: Math.max(0, Math.ceil((nextAt - Date.now()) / 1000)) })
+      : t("Simulation finished. Select Restart to play it again.");
   }, 250);
   tick();
 }
@@ -552,6 +637,7 @@ function walk(path, stopIndex) {
   mascot.setLatLng(pts[0]);
   const el = mascotEl();
   el.classList.add("is-walking");
+  el.querySelector(".mascot-name").textContent = t("Bato AI");
   el.classList.remove("is-scared");
   el.querySelector(".bubble").textContent = "";
 
@@ -762,12 +848,12 @@ async function saveOffline() {
         if (!tile) await new Promise(r => setTimeout(r, 250));
       } catch {}
       done++;
-      btn.textContent = `Saving ${done} of ${urls.length}…`;
+      btn.textContent = t("Saving {done} of {total}…", { done, total: urls.length });
     }
     store("bk-saved-at", Date.now());
-    btn.textContent = "Saved. Save again to update";
+    btn.textContent = t("Saved. Save again to update");
   } catch {
-    btn.textContent = "Saving failed. Try again";
+    btn.textContent = t("Saving failed. Try again");
   }
   btn.disabled = false;
   updateOnline();
@@ -782,12 +868,12 @@ function updateOnline() {
   $("offline-state").className = `offline-state ${online ? "is-online" : "is-off"}`;
   if (online) {
     $("offline-text").textContent = savedAt
-      ? `Saved on this device at ${clock(savedAt)}. If you lose signal, the app shows the saved hazards and routes.`
-      : "Save the map, hazards and main routes on this device. Then the app still works when you have no signal on the road.";
+      ? t("Saved on this device at {time}. If you lose signal, the app shows the saved hazards and routes.", { time: clock(savedAt) })
+      : t("Save the map, hazards and main routes on this device. Then the app still works when you have no signal on the road.");
   } else {
     $("offline-text").textContent = syncAt
-      ? `Showing hazards saved at ${clock(syncAt)}. Routes to and from Kathmandu work offline. Ask locally before you drive.`
-      : "No saved data on this device yet.";
+      ? t("Showing hazards saved at {time}. Routes to and from Kathmandu work offline. Ask locally before you drive.", { time: clock(syncAt) })
+      : t("No saved data on this device yet.");
   }
 }
 
@@ -796,7 +882,7 @@ if ("serviceWorker" in navigator && "caches" in window) {
   $("save-offline").addEventListener("click", saveOffline);
 } else {
   $("save-offline").disabled = true;
-  $("offline-text").textContent = "Offline saving needs a secure address (https or localhost). It works on the laptop at localhost.";
+  $("offline-text").textContent = t("Offline saving needs a secure address (https or localhost). It works on the laptop at localhost.");
 }
 window.addEventListener("online", updateOnline);
 window.addEventListener("offline", updateOnline);
