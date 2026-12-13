@@ -207,8 +207,8 @@ function applyLang() {
     if (!NEPALI[key]) continue;
     node.nodeValue = en.replace(key, lang === "ne" ? NEPALI[key] : key);
   }
-  for (const btn of document.querySelectorAll(".lang-btn")) btn.textContent = lang === "ne" ? "English" : "नेपाली";
-  for (const btn of document.querySelectorAll(".theme-btn")) btn.textContent = t(document.documentElement.dataset.theme === "dark" ? "Light mode" : "Dark mode");
+  document.documentElement.dataset.lang = lang;
+  for (const btn of document.querySelectorAll(".theme-btn")) btn.setAttribute("aria-label", t(document.documentElement.dataset.theme === "dark" ? "Light mode" : "Dark mode"));
 }
 
 function toggleLang() {
@@ -350,6 +350,9 @@ function placeById(id) {
 
 function setAnswer(state, word, message, meta) {
   $("answer").hidden = false;
+  $("answer").classList.remove("pop");
+  void $("answer").offsetWidth;
+  $("answer").classList.add("pop");
   $("answer-word").textContent = t(word);
   $("answer-word").className = `answer-word is-${state}`;
   $("answer-message").textContent = t(message);
@@ -566,6 +569,8 @@ function openApp() {
   setTimeout(() => {
     $("landing").hidden = true;
     $("app").hidden = false;
+    $("app").classList.add("is-entering");
+    setTimeout(() => $("app").classList.remove("is-entering"), 1400);
     document.body.classList.remove("is-landing", "is-opening");
     map.invalidateSize();
   }, 700);
@@ -890,7 +895,7 @@ updateOnline();
 
 if (hashMode !== "map" && hashMode !== "sim") runDemo();
 
-for (const btn of document.querySelectorAll(".lang-btn")) btn.addEventListener("click", toggleLang);
+for (const btn of document.querySelectorAll(".lang-btn")) btn.addEventListener("click", e => withTransition(e, "lang", toggleLang));
 if (new URLSearchParams(location.search).get("lang") === "ne") lang = "ne";
 applyLang();
 
@@ -902,4 +907,21 @@ function setTheme(theme) {
 let savedTheme = null;
 try { savedTheme = localStorage.getItem("bk-theme"); } catch {}
 setTheme(new URLSearchParams(location.search).get("theme") || savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-for (const btn of document.querySelectorAll(".theme-btn")) btn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+for (const btn of document.querySelectorAll(".theme-btn")) btn.addEventListener("click", e => withTransition(e, "theme", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark")));
+
+function withTransition(event, kind, change) {
+  const root = document.documentElement;
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return change();
+  const box = event.currentTarget.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  root.dataset.vt = kind;
+  const vt = document.startViewTransition(change);
+  if (kind === "theme") {
+    vt.ready.then(() => {
+      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 700, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" });
+    });
+  }
+  vt.finished.finally(() => delete root.dataset.vt);
+}
