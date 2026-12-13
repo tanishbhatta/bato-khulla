@@ -770,3 +770,27 @@ select.field { appearance: auto; cursor: pointer; }
 .topbar-right { display: flex; gap: 8px; }
 .topbar-right .lang-btn { min-height: 40px; box-shadow: var(--shadow); }
 :lang(ne) body, html[lang="ne"] body { line-height: 1.55; }
+
+/* dark mode */
+html[data-theme="dark"] {
+  --cream: #1C221A;
+  --cream-2: #283024;
+  --ink: #E5E8CE;
+  --muted: #A9B39E;
+  --line: #44503F;
+  --sage-ink: #9DBB98;
+}
+html[data-theme="dark"], html[data-theme="dark"] body { background-color: #12160F; }
+html[data-theme="dark"] .terrain { filter: none; }
+html[data-theme="dark"] .leaflet-tile-pane { filter: invert(0.9) hue-rotate(180deg) saturate(0.55) brightness(0.9); }
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .tab[aria-selected="true"],
+html[data-theme="dark"] .btn[aria-pressed="true"] { color: #1F2A1D; }
+html[data-theme="dark"] .answer-word.is-warning { color: #E0A100; }
+html[data-theme="dark"] .answer-word.is-blocked { color: #F06A55; }
+html[data-theme="dark"] .bubble { color: #1F2A1D; background-color: #FFFFFF; border-color: #1F2A1D; }
+.theme-btn { min-height: 36px; padding: 0 14px; font-family: var(--font); font-size: 14px; font-weight: 700; color: var(--ink); background-color: var(--cream-2); border: 1px solid var(--line); border-radius: var(--radius-md); cursor: pointer; }
+.topbar-right .theme-btn { min-height: 40px; box-shadow: var(--shadow); }
+.landing-top > div, .landing-top { gap: 8px; }
+html[data-theme="dark"] #map { background-color: #12160F; }
+html[data-theme="dark"] .key-route { background-color: #E5E8CE; }

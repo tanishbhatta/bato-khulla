@@ -99,7 +99,9 @@ const NEPALI = {
   "Safe road. Made it!": "सुरक्षित पुगियो!",
   "Road is clear. Made it!": "बाटो खुला, पुगियो!",
   "Made it! Slow down near the yellow sign.": "पुगियो! पहेँलो चिन्ह नजिक बिस्तारै।",
-  "Landslide! Let us wait here.": "पहिरो! यहीँ पर्खौं।"
+  "Landslide! Let us wait here.": "पहिरो! यहीँ पर्खौं।",
+  "Dark mode": "अँध्यारो मोड",
+  "Light mode": "उज्यालो मोड"
 };
 
 let lang = "en";
@@ -115,7 +117,7 @@ function t(text, vars = {}) {
 function applyLang() {
   document.documentElement.lang = lang === "ne" ? "ne" : "en";
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode: node => (node.parentElement.closest("#map, .lang-btn") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+    acceptNode: node => (node.parentElement.closest("#map, .lang-btn, .theme-btn") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
   });
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (!originals.has(node)) originals.set(node, node.nodeValue);
@@ -125,6 +127,7 @@ function applyLang() {
     node.nodeValue = en.replace(key, lang === "ne" ? NEPALI[key] : key);
   }
   for (const btn of document.querySelectorAll(".lang-btn")) btn.textContent = lang === "ne" ? "English" : "नेपाली";
+  for (const btn of document.querySelectorAll(".theme-btn")) btn.textContent = t(document.documentElement.dataset.theme === "dark" ? "Light mode" : "Dark mode");
 }
 
 function toggleLang() {
@@ -268,8 +271,12 @@ function setAnswer(state, word, message, meta) {
   $("answer-meta").textContent = meta;
 }
 
+const isDark = () => document.documentElement.dataset.theme === "dark";
+const routeColor = () => (isDark() ? "#E5E8CE" : ROUTE);
+const casingColor = () => (isDark() ? "#12160F" : "#FFFFFF");
+
 function drawLine(path, color, dashed) {
-  L.polyline(path, { color: "#FFFFFF", weight: 9, opacity: 0.9 }).addTo(routeLayer);
+  L.polyline(path, { color: casingColor(), weight: 9, opacity: 0.9 }).addTo(routeLayer);
   L.polyline(path, { color, weight: 5, dashArray: dashed ? "10 8" : null }).addTo(routeLayer);
 }
 
@@ -304,7 +311,7 @@ async function checkRoad(fitMap) {
   const routeMeta = t("{km} km, {time}", { km: main.km, time: duration(main.hours) });
 
   if (!red.length) {
-    drawLine(main.path, ROUTE, false);
+    drawLine(main.path, routeColor(), false);
     drawEnds(from, to);
     if (yellow.length) {
       const oneWay = yellow.some(d => d.hazard.status === "one-way");
@@ -599,7 +606,7 @@ function caption(step, text) {
 }
 
 function drawAnimated(path, color, dashed, ms) {
-  const casing = L.polyline([], { color: "#FFFFFF", weight: 9, opacity: 0.9 }).addTo(demoLayer);
+  const casing = L.polyline([], { color: casingColor(), weight: 9, opacity: 0.9 }).addTo(demoLayer);
   const line = L.polyline([], { color, weight: 5, dashArray: dashed ? "10 8" : null }).addTo(demoLayer);
   const start = performance.now();
   return new Promise(resolve => {
@@ -638,7 +645,7 @@ async function runDemo() {
     demoLayer.clearLayers();
     hideMascot();
     caption("1", "A traveller checks Kathmandu to Chitwan.");
-    const line = await drawAnimated(main.path, ROUTE, false, 2200);
+    const line = await drawAnimated(main.path, routeColor(), false, 2200);
     if (!line || !demoOn) return;
     caption("2", "Bato Khulla AI reads the news: landslide at Malekhu.");
     L.circleMarker(malekhu, { radius: 38, weight: 0, fillColor: RED, fillOpacity: 0.22, className: "zone-pulse", interactive: false }).addTo(demoLayer);
@@ -800,3 +807,13 @@ if (hashMode !== "map" && hashMode !== "sim") runDemo();
 for (const btn of document.querySelectorAll(".lang-btn")) btn.addEventListener("click", toggleLang);
 if (new URLSearchParams(location.search).get("lang") === "ne") lang = "ne";
 applyLang();
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem("bk-theme", theme); } catch {}
+  applyLang();
+}
+let savedTheme = null;
+try { savedTheme = localStorage.getItem("bk-theme"); } catch {}
+setTheme(new URLSearchParams(location.search).get("theme") || savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+for (const btn of document.querySelectorAll(".theme-btn")) btn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
