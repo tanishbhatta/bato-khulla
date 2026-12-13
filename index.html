@@ -15,27 +15,21 @@
       <p class="brand">Bato Khulla? · <span lang="ne">बाटो खुला?</span></p>
       <h1 class="landing-title">Is the road open?</h1>
       <p class="landing-lede">Check your highway for landslides before you leave. Bato Khulla reads road news, marks danger on the map, and finds a safer road.</p>
+      <ul class="hazard-chips" aria-label="Hazard maps">
+        <li class="is-live">Landslide · Live</li>
+        <li>Flood · Later</li>
+        <li>Earthquake · Later</li>
+        <li>Glacial lake flood · Later</li>
+      </ul>
       <div class="landing-actions">
         <button type="button" class="btn btn-primary btn-lg" id="open-map">Open hazard map</button>
         <button type="button" class="btn btn-lg" id="open-info">How it works</button>
       </div>
     </div>
 
-    <div class="stack-wrap">
-      <div class="stack" aria-hidden="true">
-        <div class="layer layer-5"></div>
-        <div class="layer layer-4"></div>
-        <div class="layer layer-3"></div>
-        <div class="layer layer-2"></div>
-        <div class="layer layer-1"></div>
-      </div>
-      <ul class="stack-key" aria-label="Hazard layers">
-        <li class="is-live"><span class="swatch" style="background:#C8341F"></span>Landslide <b>Live now</b></li>
-        <li><span class="swatch" style="background:#2D6FA3"></span>Flood <b>Later</b></li>
-        <li><span class="swatch" style="background:#8A5A2B"></span>Earthquake <b>Later</b></li>
-        <li><span class="swatch" style="background:#2E8C8C"></span>Glacial lake flood <b>Later</b></li>
-        <li><span class="swatch" style="background:#D97A1E"></span>Wildfire <b>Later</b></li>
-      </ul>
+    <div class="demo-caption" aria-live="polite">
+      <span class="demo-step" id="demo-step">1</span>
+      <p id="demo-text">Loading the live demo…</p>
     </div>
   </section>
 

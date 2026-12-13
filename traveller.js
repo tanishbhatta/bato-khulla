@@ -102,12 +102,10 @@ function drawZones() {
     const tip = `<strong>${WORD[hazard.status]} · ${escapeHtml(spot.name)}</strong>`
       + `<p>${escapeHtml(hazard.title)}</p>`
       + `<small>${escapeHtml(hazard.source)} · ${escapeHtml(hazard.when)}${mode === "sim" ? " · Simulated" : ""}</small>`;
-    const rings = isRed(hazard.status) ? [[34, 0.14, "zone-pulse"], [22, 0.25, ""], [10, 0.9, ""]] : [[24, 0.16, "zone-pulse"], [10, 0.9, ""]];
-    for (const [radius, fillOpacity, className] of rings) {
-      L.circleMarker([spot.lat, spot.lng], { radius, color: "#FFFFFF", weight: radius <= 10 ? 2 : 0, fillColor: color, fillOpacity, className })
-        .bindTooltip(tip, { sticky: true, className: "hz-tip", direction: "top" })
-        .addTo(zoneLayer);
-    }
+    L.circleMarker([spot.lat, spot.lng], { radius: isRed(hazard.status) ? 38 : 26, weight: 0, fillColor: color, fillOpacity: 0.22, className: "zone-pulse", interactive: false }).addTo(zoneLayer);
+    L.marker([spot.lat, spot.lng], { icon: warnIcon(isRed(hazard.status)) })
+      .bindTooltip(tip, { sticky: true, className: "hz-tip", direction: "top" })
+      .addTo(zoneLayer);
   }
 }
 
@@ -134,7 +132,7 @@ function dangersOn(path) {
     const p = [spot.lat, spot.lng];
     for (let i = 1; i < path.length; i++) {
       if (kmToSegment(p, path[i - 1], path[i]) <= NEAR_ROUTE_KM) {
-        found.push({ spot, hazard });
+        found.push({ spot, hazard, index: i });
         break;
       }
     }
@@ -224,6 +222,7 @@ async function checkRoad(fitMap) {
     } else {
       setAnswer("clear", "Clear", "No blockage reported on this route.", routeMeta);
     }
+    if (fitMap) walk(main.path, null).then(ok => ok && say(yellow.length ? "Made it! Slow down near the yellow sign." : "Road is clear. Made it!", false));
     if (fitMap) map.fitBounds(main.path, fitPad());
     return;
   }
@@ -245,10 +244,12 @@ async function checkRoad(fitMap) {
     drawEnds(from, to);
     setAnswer("blocked", "Blocked", `Blocked at ${names(red)}. Take the safer route via ${safe.via}.`, `Safer route: ${safe.km} km, ${duration(safe.hours)}`);
     if (fitMap) map.fitBounds([...main.path, ...safe.path], fitPad());
+    if (fitMap) walkAroundDanger(main.path, red[0].index, safe.path);
   } else {
     drawEnds(from, to);
     setAnswer("blocked", "Blocked", `Blocked at ${names(red)}. No safe road found. Wait until the road opens.`, routeMeta);
     if (fitMap) map.fitBounds(main.path, fitPad());
+    if (fitMap) walk(main.path, Math.max(0, red[0].index - 2)).then(ok => ok && say("Landslide! Let us wait here.", true));
   }
 }
 
@@ -374,18 +375,197 @@ function updateCheckButton() {
 }
 
 function openApp() {
+  demoOn = false;
+  walkToken++;
+  demoLayer.clearLayers();
+  hideMascot();
   document.body.classList.add("is-opening");
+  map.flyToBounds(NEPAL_BOUNDS, { duration: 1.1, paddingTopLeft: window.innerWidth < 768 ? [0, 0] : [380, 60] });
   setTimeout(() => {
     $("landing").hidden = true;
     $("app").hidden = false;
     document.body.classList.remove("is-landing", "is-opening");
     map.invalidateSize();
-    map.fitBounds(NEPAL_BOUNDS);
-  }, 900);
+  }, 700);
 }
 
 function showInfo(show) {
   $("info").hidden = !show;
+}
+
+function warnIcon(red) {
+  const fill = red ? RED : YELLOW;
+  return L.divIcon({
+    className: `warn ${red ? "warn-red" : "warn-yellow"}`,
+    iconSize: [36, 34],
+    iconAnchor: [18, 30],
+    html: `<svg viewBox="0 0 36 34" width="36" height="34" aria-hidden="true"><path d="M18 3 L33 30 H3 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/><rect x="16.5" y="11" width="3" height="10" rx="1.5" fill="#FFFFFF"/><circle cx="18" cy="25.5" r="1.9" fill="#FFFFFF"/></svg>`
+  });
+}
+
+const MASCOT_SVG = `<svg viewBox="0 0 48 58" width="46" height="56" aria-hidden="true">
+  <ellipse cx="24" cy="54" rx="12" ry="3" fill="rgba(0,0,0,0.25)"/>
+  <rect class="leg leg-l" x="15" y="40" width="5" height="12" rx="2.5" fill="#1F2A1D"/>
+  <rect class="leg leg-r" x="28" y="40" width="5" height="12" rx="2.5" fill="#1F2A1D"/>
+  <path d="M8 30 C8 16 40 16 40 30 L40 37 C40 46 8 46 8 37 Z" fill="#789575" stroke="#1F2A1D" stroke-width="2"/>
+  <path d="M11 21 C12 9 36 9 37 21 Z" fill="#E0A100" stroke="#1F2A1D" stroke-width="2"/>
+  <rect x="7" y="20" width="34" height="3.5" rx="1.75" fill="#E0A100" stroke="#1F2A1D" stroke-width="1.5"/>
+  <circle cx="18" cy="30" r="4.2" fill="#FFFFFF" stroke="#1F2A1D" stroke-width="1"/>
+  <circle cx="30" cy="30" r="4.2" fill="#FFFFFF" stroke="#1F2A1D" stroke-width="1"/>
+  <circle class="pupil" cx="18.6" cy="30.6" r="2" fill="#1F2A1D"/>
+  <circle class="pupil" cx="30.6" cy="30.6" r="2" fill="#1F2A1D"/>
+  <path class="mouth-happy" d="M20 36 Q24 39.5 28 36" stroke="#1F2A1D" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse class="mouth-scared" cx="24" cy="37.5" rx="2.6" ry="3.2" fill="#1F2A1D"/>
+  <circle cx="13" cy="35" r="2" fill="#E59A8A" opacity="0.8"/>
+  <circle cx="35" cy="35" r="2" fill="#E59A8A" opacity="0.8"/>
+</svg>`;
+
+const mascotIcon = L.divIcon({
+  className: "mascot",
+  iconSize: [46, 56],
+  iconAnchor: [23, 54],
+  html: `<div class="mascot-body">${MASCOT_SVG}</div><p class="bubble"></p><p class="mascot-name">Bato AI</p>`
+});
+
+let mascot = null;
+let walkToken = 0;
+
+function mascotEl() {
+  return mascot && mascot.getElement();
+}
+
+function hideMascot() {
+  if (mascot) mascot.remove();
+  mascot = null;
+}
+
+function say(text, scared) {
+  const el = mascotEl();
+  if (!el) return;
+  el.classList.toggle("is-scared", scared);
+  el.classList.remove("is-walking");
+  el.querySelector(".bubble").textContent = text;
+}
+
+function walk(path, stopIndex) {
+  const token = ++walkToken;
+  const pts = path.slice(0, (stopIndex ?? path.length - 1) + 1);
+  if (pts.length < 2) return Promise.resolve(true);
+  if (!mascot) mascot = L.marker(pts[0], { icon: mascotIcon, interactive: false, zIndexOffset: 2000 }).addTo(map);
+  mascot.setLatLng(pts[0]);
+  const el = mascotEl();
+  el.classList.add("is-walking");
+  el.classList.remove("is-scared");
+  el.querySelector(".bubble").textContent = "";
+
+  const dist = [0];
+  for (let i = 1; i < pts.length; i++) dist.push(dist[i - 1] + kmBetween(pts[i - 1], pts[i]));
+  const total = dist[dist.length - 1];
+  const ms = Math.min(7000, Math.max(2500, total * 30));
+  const start = performance.now();
+
+  return new Promise(resolve => {
+    const step = now => {
+      if (token !== walkToken) return resolve(false);
+      const target = Math.min(1, (now - start) / ms) * total;
+      let i = 1;
+      while (i < dist.length - 1 && dist[i] < target) i++;
+      const span = dist[i] - dist[i - 1] || 1;
+      const t = Math.min(1, Math.max(0, (target - dist[i - 1]) / span));
+      mascot.setLatLng([pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t]);
+      if (target >= total) {
+        el.classList.remove("is-walking");
+        return resolve(true);
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function walkAroundDanger(mainPath, dangerIndex, safePath) {
+  // stop a bit before the slide, he's scared not reckless
+  if (!(await walk(mainPath, Math.max(0, dangerIndex - 2)))) return false;
+  say("Eek! Landslide ahead!", true);
+  const token = walkToken;
+  await sleep(1800);
+  if (token !== walkToken) return false;
+  say("Taking the green road…", false);
+  await sleep(900);
+  if (token !== walkToken) return false;
+  if (!(await walk(safePath, null))) return false;
+  say("Safe road. Made it!", false);
+  return true;
+}
+
+const demoLayer = L.layerGroup().addTo(map);
+let demoOn = true;
+
+function caption(step, text) {
+  $("demo-step").textContent = step;
+  $("demo-text").textContent = text;
+}
+
+function drawAnimated(path, color, dashed, ms) {
+  const casing = L.polyline([], { color: "#FFFFFF", weight: 9, opacity: 0.9 }).addTo(demoLayer);
+  const line = L.polyline([], { color, weight: 5, dashArray: dashed ? "10 8" : null }).addTo(demoLayer);
+  const start = performance.now();
+  return new Promise(resolve => {
+    const step = now => {
+      if (!demoOn) return resolve(false);
+      const n = Math.max(2, Math.ceil(Math.min(1, (now - start) / ms) * path.length));
+      casing.setLatLngs(path.slice(0, n));
+      line.setLatLngs(path.slice(0, n));
+      if (n >= path.length) return resolve(line);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+async function runDemo() {
+  const ktm = placeById("kathmandu");
+  const chitwan = placeById("bharatpur");
+  const malekhu = [27.8137, 84.8272];
+  const pad = window.innerWidth < 768 ? { paddingTopLeft: [20, 20], paddingBottomRight: [20, window.innerHeight * 0.5] } : { paddingTopLeft: [560, 60], paddingBottomRight: [60, 60] };
+  let main, safe;
+  try {
+    main = await fetchRoute([ktm, chitwan]);
+    safe = await fetchRoute([ktm, placeById("hetauda"), chitwan]);
+  } catch {
+    caption("Demo", "Connect to the internet to see the live demo.");
+    return;
+  }
+  map.fitBounds([...main.path, ...safe.path], pad);
+  let dangerIndex = 0;
+  for (let i = 1; i < main.path.length; i++) {
+    if (kmToSegment(malekhu, main.path[i - 1], main.path[i]) <= NEAR_ROUTE_KM) { dangerIndex = i; break; }
+  }
+
+  while (demoOn) {
+    demoLayer.clearLayers();
+    hideMascot();
+    caption("1", "A traveller checks Kathmandu to Chitwan.");
+    const line = await drawAnimated(main.path, ROUTE, false, 2200);
+    if (!line || !demoOn) return;
+    caption("2", "Bato Khulla AI reads the news: landslide at Malekhu.");
+    L.circleMarker(malekhu, { radius: 38, weight: 0, fillColor: RED, fillOpacity: 0.22, className: "zone-pulse", interactive: false }).addTo(demoLayer);
+    L.marker(malekhu, { icon: warnIcon(true), interactive: false }).addTo(demoLayer);
+    line.setStyle({ color: RED, dashArray: "10 8" });
+    if (!(await walk(main.path, Math.max(0, dangerIndex - 2))) || !demoOn) return;
+    say("Eek! Landslide ahead!", true);
+    await sleep(1800);
+    if (!demoOn) return;
+    caption("3", "It finds a safer road via Hetauda.");
+    if (!(await drawAnimated(safe.path, SAFE, false, 2200)) || !demoOn) return;
+    say("Taking the green road…", false);
+    if (!(await walk(safe.path, null)) || !demoOn) return;
+    say("Safe road. Made it!", false);
+    caption("4", "Saved on your phone, so it works with no signal too.");
+    await sleep(3500);
+  }
 }
 
 fillPlaces();
@@ -524,3 +704,5 @@ if ("serviceWorker" in navigator && "caches" in window) {
 window.addEventListener("online", updateOnline);
 window.addEventListener("offline", updateOnline);
 updateOnline();
+
+if (hashMode !== "map" && hashMode !== "sim") runDemo();

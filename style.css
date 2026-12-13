@@ -660,3 +660,107 @@ select.field { appearance: auto; cursor: pointer; }
   .layer { width: 200px; height: 200px; margin: -100px 0 0 -100px; }
   .stack-key { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; }
 }
+
+/* v4 landing: live demo on the real map */
+.landing {
+  display: block;
+  padding: 0;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.landing-copy {
+  position: absolute;
+  top: 50%;
+  left: 32px;
+  transform: translateY(-50%);
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  padding: 32px;
+  background-color: var(--cream);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+  transition: opacity 500ms var(--ease), transform 600ms var(--ease);
+}
+
+.landing-title { font-size: 50px; }
+
+.hazard-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.hazard-chips li { padding: 4px 10px; font-size: 12px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.hazard-chips .is-live { color: #FFFFFF; font-weight: 700; background-color: #C8341F; border-color: #C8341F; }
+
+.demo-caption {
+  position: absolute;
+  right: 32px;
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  padding: 12px 16px;
+  background-color: var(--ink);
+  color: var(--cream);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.35);
+  transition: opacity 400ms var(--ease);
+}
+.demo-caption p { margin: 0; font-size: 16px; line-height: 1.4; }
+.demo-step { flex-shrink: 0; display: grid; place-items: center; width: 28px; height: 28px; font-size: 14px; font-weight: 700; color: var(--ink); background-color: #E0A100; border-radius: 50%; }
+
+.is-opening .landing { background-color: transparent; }
+.is-opening .landing-copy { opacity: 0; transform: translate(-60px, -50%); }
+.is-opening .demo-caption { opacity: 0; }
+
+/* warning signs */
+.warn { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
+.warn-red svg { animation: warn-bob 1.2s ease-in-out infinite; }
+@keyframes warn-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+/* bato ai mascot */
+.mascot { overflow: visible; }
+.mascot-body { width: 46px; height: 56px; transform-origin: 50% 100%; }
+.mascot .mouth-scared { display: none; }
+.mascot.is-walking .mascot-body { animation: mascot-bounce 0.36s ease-in-out infinite; }
+.mascot.is-walking .leg-l { animation: mascot-step 0.36s ease-in-out infinite; }
+.mascot.is-walking .leg-r { animation: mascot-step 0.36s ease-in-out infinite reverse; }
+.mascot.is-scared .mascot-body { animation: mascot-shake 0.12s linear infinite; }
+.mascot.is-scared .mouth-happy { display: none; }
+.mascot.is-scared .mouth-scared { display: inline; }
+.mascot.is-scared .pupil { transform: scale(0.6); transform-box: fill-box; transform-origin: center; }
+@keyframes mascot-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes mascot-step { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes mascot-shake { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-2px) rotate(-4deg); } 75% { transform: translateX(2px) rotate(4deg); } }
+
+.bubble {
+  position: absolute;
+  bottom: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 10px;
+  white-space: nowrap;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  background-color: #FFFFFF;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+}
+.bubble:empty { display: none; }
+.mascot.is-scared .bubble { color: #FFFFFF; background-color: #C8341F; border-color: #8E2414; }
+.mascot-name { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); margin: 0; padding: 1px 6px; font-family: var(--font); font-size: 11px; font-weight: 700; color: var(--cream); background-color: var(--ink); border-radius: var(--radius-sm); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot .mascot-body, .mascot .leg, .warn-red svg { animation: none !important; }
+}
+
+@media (max-width: 767px) {
+  .landing-copy { top: auto; bottom: 16px; left: 16px; right: 16px; width: auto; transform: none; padding: 20px; }
+  .landing-title { font-size: 30px; }
+  .demo-caption { top: 16px; bottom: auto; left: 16px; right: 16px; max-width: none; }
+  .is-opening .landing-copy { transform: translateY(40px); }
+}
+
+.is-landing .leaflet-control-zoom { display: none; }
