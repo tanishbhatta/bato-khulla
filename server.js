@@ -1,7 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { spots } = require('./spots');
+const { spots, places } = require('./spots');
 const { matchSpot, keywordExtract } = require('./match');
 const { answerFor } = require('./answer');
 
@@ -268,8 +268,9 @@ async function handleCreateReport(req, res) {
 }
 
 function handleAnswer(res, url) {
+  const from = url.searchParams.get('from') || 'kathmandu';
   const to = url.searchParams.get('to') || '';
-  const answer = answerFor(to, readReports(), Date.now());
+  const answer = answerFor(from, to, readReports(), Date.now());
   if (!answer) {
     sendError(res, 404, 'unknown destination');
     return;
@@ -288,6 +289,10 @@ async function handleRequest(req, res) {
     }
     if (req.method === 'GET' && pathname === '/api/spots') {
       handleGetSpots(res);
+      return;
+    }
+    if (req.method === 'GET' && pathname === '/api/places') {
+      sendJson(res, 200, Object.entries(places).map(([id, place]) => ({ id, ...place })));
       return;
     }
     if (req.method === 'GET' && pathname === '/api/reports') {

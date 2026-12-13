@@ -8,31 +8,44 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="map" role="region" aria-label="Nepal highway map"></div>
+  <div id="map" role="region" aria-label="Map of highways and landslide spots"></div>
 
   <main class="panel">
-    <header class="panel-header">
-      <h1 class="panel-title">Bato Khulla?</h1>
-      <p class="panel-subtitle" lang="ne">बाटो खुला?</p>
-    </header>
+    <p class="brand">Bato Khulla? · <span lang="ne">बाटो खुला?</span></p>
+    <h1 class="panel-title">Is the road open?</h1>
 
-    <p class="label" id="dest-label">Going from Kathmandu to</p>
-    <div class="dest-grid" role="group" aria-labelledby="dest-label">
-      <button type="button" class="btn dest-btn" data-to="pokhara" aria-pressed="false">Pokhara</button>
-      <button type="button" class="btn dest-btn" data-to="chitwan" aria-pressed="false">Chitwan</button>
-      <button type="button" class="btn dest-btn" data-to="kodari" aria-pressed="false">Kodari</button>
-      <button type="button" class="btn dest-btn" data-to="dhulikhel" aria-pressed="false">Dhulikhel</button>
-    </div>
+    <section id="step-from">
+      <p class="step-count">Step 1 of 2</p>
+      <h2 class="step-title" id="from-title">Where are you starting?</h2>
+      <div class="place-grid" id="from-grid" role="group" aria-labelledby="from-title"></div>
+    </section>
 
-    <section id="answer" class="answer" aria-live="polite" hidden>
-      <div id="answer-status" class="answer-status">
+    <section id="step-to" hidden>
+      <p class="step-count">Step 2 of 2</p>
+      <h2 class="step-title" id="to-title">Where are you going?</h2>
+      <p class="trip-line" id="to-trip"></p>
+      <div class="place-grid" id="to-grid" role="group" aria-labelledby="to-title"></div>
+      <button type="button" class="link-btn" id="back-btn">Back</button>
+    </section>
+
+    <section id="step-answer" class="answer" aria-live="polite" hidden>
+      <p class="trip-line" id="answer-trip"></p>
+      <div class="answer-status">
         <span id="answer-dot" class="status-dot" aria-hidden="true"></span>
         <span id="answer-word" class="status-word"></span>
       </div>
       <p id="answer-message" class="answer-message"></p>
       <p id="answer-meta" class="answer-meta"></p>
       <p id="answer-stale" class="answer-stale" hidden></p>
+      <button type="button" class="btn btn-primary restart-btn" id="restart-btn">Check another trip</button>
     </section>
+
+    <ul class="legend" aria-label="Map key">
+      <li><span class="zone zone-blocked" aria-hidden="true"></span>Blocked</li>
+      <li><span class="zone zone-one-way" aria-hidden="true"></span>One-way</li>
+      <li><span class="status-dot status-nodata" aria-hidden="true"></span>Landslide spot</li>
+      <li><span class="route-swatch" aria-hidden="true"></span>Your road</li>
+    </ul>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
