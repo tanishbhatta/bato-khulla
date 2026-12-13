@@ -618,3 +618,45 @@ select.field { appearance: auto; cursor: pointer; }
   .side { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 55vh; padding: 0 8px 8px; }
   .app .legend { display: none; }
 }
+
+/* v3 landing: see-through terrain slabs, no card look */
+.stack-wrap { display: flex; align-items: center; gap: 24px; }
+.stack { flex: 1; height: 520px; perspective: 1600px; }
+.layer {
+  width: 380px;
+  height: 380px;
+  margin: -190px 0 0 -190px;
+  padding: 0;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background-size: 190px 190px;
+  background-blend-mode: soft-light;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+}
+.layer-1 { z-index: 5; opacity: 1; background-color: #C8341F; transform: rotateX(60deg) rotateZ(-38deg) translateZ(240px); }
+.layer-2 { opacity: 0.55; background-color: #2D6FA3; transform: rotateX(60deg) rotateZ(-38deg) translateZ(180px); }
+.layer-3 { opacity: 0.5; background-color: #8A5A2B; transform: rotateX(60deg) rotateZ(-38deg) translateZ(120px); }
+.layer-4 { opacity: 0.45; background-color: #2E8C8C; transform: rotateX(60deg) rotateZ(-38deg) translateZ(60px); }
+.layer-5 { opacity: 0.4; background-color: #D97A1E; transform: rotateX(60deg) rotateZ(-38deg) translateZ(0); }
+.is-opening .layer:not(.layer-1) { opacity: 0; transform: rotateX(60deg) rotateZ(-38deg) translateZ(-600px); }
+
+.stack-key { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--muted); }
+.stack-key li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.stack-key b { font-weight: 500; font-size: 12px; color: var(--muted); }
+.stack-key .is-live { color: var(--ink); font-weight: 700; font-size: 16px; }
+.stack-key .is-live b { color: #C8341F; font-weight: 700; }
+.swatch { width: 12px; height: 12px; border-radius: 2px; }
+.is-opening .stack-key { opacity: 0; transition: opacity 300ms var(--ease); }
+
+.offline-state { margin: 0; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.offline-state::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background-color: var(--sage); }
+.offline-state.is-off { color: #C8341F; }
+.offline-state.is-off::before { background-color: #C8341F; }
+.is-offline .offline-card { outline: 2px solid #C8341F; }
+
+@media (max-width: 767px) {
+  .stack-wrap { flex-direction: column; order: -1; }
+  .stack { width: 100%; height: 260px; }
+  .layer { width: 200px; height: 200px; margin: -100px 0 0 -100px; }
+  .stack-key { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; }
+}

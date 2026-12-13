@@ -194,7 +194,7 @@ async function checkRoad(fitMap) {
   try {
     main = await fetchRoute([from, to]);
   } catch {
-    setAnswer("error", "No route", "Can't reach the route service. Check the internet and try again.", "");
+    setAnswer("error", "No route", navigator.onLine ? "Can't reach the route service. Try again." : "This route is not saved on this device. Saved routes start or end in Kathmandu.", "");
     return;
   }
 
@@ -270,6 +270,7 @@ async function loadReal() {
   try {
     const [spotRes, reportRes] = await Promise.all([fetch("/api/spots"), fetch("/api/reports")]);
     spots = await spotRes.json();
+    if (navigator.onLine) store("bk-last-sync", Date.now());
     const reports = await reportRes.json();
     realHazards = {};
     for (const spot of spots) {
@@ -414,3 +415,102 @@ if (hashMode === "map" || hashMode === "sim") {
     }
   }, 1200);
 }
+
+const TILE_LAYERS = [
+  "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile",
+  "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile",
+  "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile"
+];
+
+function store(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+
+function stored(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+
+function clock(ms) {
+  return new Date(Number(ms)).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+function tileXY(lat, lng, z) {
+  const n = 2 ** z;
+  const r = (lat * Math.PI) / 180;
+  return [Math.floor(((lng + 180) / 360) * n), Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n)];
+}
+
+function offlineUrls() {
+  const urls = [];
+  for (let z = 8; z <= 10; z++) {
+    const [x0, y0] = tileXY(NEPAL_BOUNDS[1][0], NEPAL_BOUNDS[0][1], z);
+    const [x1, y1] = tileXY(NEPAL_BOUNDS[0][0], NEPAL_BOUNDS[1][1], z);
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (const base of TILE_LAYERS) urls.push({ url: `${base}/${z}/${y}/${x}`, tile: true });
+  }
+  const ktm = PLACES[0];
+  const hetauda = placeById("hetauda");
+  const routeUrl = points => `https://router.project-osrm.org/route/v1/driving/${points.map(p => `${p.lng},${p.lat}`).join(";")}?overview=full&geometries=geojson`;
+  for (const place of PLACES.slice(1)) {
+    urls.push({ url: routeUrl([ktm, place]) }, { url: routeUrl([place, ktm]) });
+    if (place !== hetauda) urls.push({ url: routeUrl([ktm, hetauda, place]) });
+  }
+  return urls;
+}
+
+async function saveOffline() {
+  const btn = $("save-offline");
+  btn.disabled = true;
+  try {
+    const cache = await caches.open("bk-data-v1");
+    for (const path of ["/", "/traveller.js", "/style.css", "/api/spots", "/api/reports"]) {
+      await cache.put(path, await fetch(path));
+    }
+    const urls = offlineUrls();
+    let done = 0;
+    for (const { url, tile } of urls) {
+      try {
+        const res = await fetch(url, tile ? { mode: "no-cors" } : {});
+        await cache.put(url, res);
+        // osrm demo server gets grumpy if we spam it
+        if (!tile) await new Promise(r => setTimeout(r, 250));
+      } catch {}
+      done++;
+      btn.textContent = `Saving ${done} of ${urls.length}…`;
+    }
+    store("bk-saved-at", Date.now());
+    btn.textContent = "Saved. Save again to update";
+  } catch {
+    btn.textContent = "Saving failed. Try again";
+  }
+  btn.disabled = false;
+  updateOnline();
+}
+
+function updateOnline() {
+  const online = navigator.onLine;
+  const savedAt = stored("bk-saved-at");
+  const syncAt = stored("bk-last-sync");
+  document.body.classList.toggle("is-offline", !online);
+  $("offline-state").textContent = online ? "Online" : "No internet";
+  $("offline-state").className = `offline-state ${online ? "is-online" : "is-off"}`;
+  if (online) {
+    $("offline-text").textContent = savedAt
+      ? `Saved on this device at ${clock(savedAt)}. If you lose signal, the app shows the saved hazards and routes.`
+      : "Save the map, hazards and main routes on this device. Then the app still works when you have no signal on the road.";
+  } else {
+    $("offline-text").textContent = syncAt
+      ? `Showing hazards saved at ${clock(syncAt)}. Routes to and from Kathmandu work offline. Ask locally before you drive.`
+      : "No saved data on this device yet.";
+  }
+}
+
+if ("serviceWorker" in navigator && "caches" in window) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+  $("save-offline").addEventListener("click", saveOffline);
+} else {
+  $("save-offline").disabled = true;
+  $("offline-text").textContent = "Offline saving needs a secure address (https or localhost). It works on the laptop at localhost.";
+}
+window.addEventListener("online", updateOnline);
+window.addEventListener("offline", updateOnline);
+updateOnline();

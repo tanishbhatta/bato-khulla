@@ -23,6 +23,7 @@ const STATIC_FILES = {
   '/operator.js': ['operator.js', 'application/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
   '/operator.css': ['operator.css', 'text/css; charset=utf-8'],
+  '/sw.js': ['sw.js', 'application/javascript; charset=utf-8'],
 };
 
 const SYSTEM_PROMPT = `You read Nepal road-status posts written in English, Nepali, or mixed Nepali-English.

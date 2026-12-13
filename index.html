@@ -21,12 +21,21 @@
       </div>
     </div>
 
-    <div class="stack" aria-hidden="true">
-      <div class="layer layer-5"><span>Wildfire</span><em>Later</em></div>
-      <div class="layer layer-4"><span>Glacial lake flood</span><em>Later</em></div>
-      <div class="layer layer-3"><span>Earthquake</span><em>Later</em></div>
-      <div class="layer layer-2"><span>Flood</span><em>Later</em></div>
-      <div class="layer layer-1" id="landslide-layer"><span>Landslide</span><em>Live</em></div>
+    <div class="stack-wrap">
+      <div class="stack" aria-hidden="true">
+        <div class="layer layer-5"></div>
+        <div class="layer layer-4"></div>
+        <div class="layer layer-3"></div>
+        <div class="layer layer-2"></div>
+        <div class="layer layer-1"></div>
+      </div>
+      <ul class="stack-key" aria-label="Hazard layers">
+        <li class="is-live"><span class="swatch" style="background:#C8341F"></span>Landslide <b>Live now</b></li>
+        <li><span class="swatch" style="background:#2D6FA3"></span>Flood <b>Later</b></li>
+        <li><span class="swatch" style="background:#8A5A2B"></span>Earthquake <b>Later</b></li>
+        <li><span class="swatch" style="background:#2E8C8C"></span>Glacial lake flood <b>Later</b></li>
+        <li><span class="swatch" style="background:#D97A1E"></span>Wildfire <b>Later</b></li>
+      </ul>
     </div>
   </section>
 
@@ -83,6 +92,12 @@
         <label class="label" for="to">Destination</label>
         <select class="field" id="to"></select>
         <button type="button" class="btn btn-primary wide" id="check" disabled>Check the road</button>
+      </section>
+
+      <section class="card offline-card" id="offline-card">
+        <p class="offline-state" id="offline-state">Online</p>
+        <p class="feed-status" id="offline-text">Save the map, hazards and main routes on this device. Then the app still works when you have no signal on the road.</p>
+        <button type="button" class="btn wide" id="save-offline">Save for offline use</button>
       </section>
 
       <section class="card" id="answer" aria-live="polite" hidden>
